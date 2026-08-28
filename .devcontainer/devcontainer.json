@@ -11,9 +11,13 @@
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	"forwardPorts": [4000],
 
-	// Uncomment the next line to run commands after the container is created.
-	"postCreateCommand": "bundle install",
-	"postStartCommand": "bundle exec jekyll serve --incremental"
+	// Keep Bundler and Jekyll in the workspace so the container user can write to the gem cache.
+	"containerEnv": {
+		"BUNDLE_APP_CONFIG": "${containerWorkspaceFolder}/.bundle",
+		"BUNDLE_PATH": "${containerWorkspaceFolder}/vendor/bundle"
+	},
+	"postCreateCommand": "bundle config set --local path vendor/bundle && bundle config set --local bin vendor/bundle/bin && bundle install",
+	"postStartCommand": "bundle check || bundle install && bundle exec jekyll serve --incremental --host 0.0.0.0"
 
 	// Configure tool-specific properties.
 	// "customizations": {},
