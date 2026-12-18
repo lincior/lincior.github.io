@@ -6,7 +6,7 @@
     "image": "https://www.lincior.com/assets/profile.jpeg",
     "email": "riccardo.lincetto@lincior.com",
     "url": "https://www.lincior.com",
-    "summary": "Computer vision and deep learning engineer with 7+ years of experience in perception for drones, event-based vision, generative 3D and production machine learning. I take systems from research to deployment, both on edge hardware (NVIDIA Jetson, Qualcomm) and in the cloud. Looking for an on-site engineering role in deep tech in the Munich area.",
+    "summary": "Computer vision and deep learning engineer with 7+ years of experience in perception for drones, event-based vision, generative 3D and production machine learning. I take systems from research to deployment, both on edge hardware (NVIDIA Jetson, Qualcomm) and in the cloud.",
     "location": {
       "city": "Milan",
       "countryCode": "IT",
@@ -33,10 +33,10 @@
       "position": "Full-stack Engineer",
       "url": "https://www.delartech.com",
       "startDate": "2026-04",
-      "summary": "Quality-of-experience (QoE) testing of Meta apps, and automation of the testing process with vision-language models (VLMs).",
+      "summary": "Network traffic control for quality-of-experience (QoE) testing of Meta apps.",
       "highlights": [
-        "Test quality of experience of Meta apps across devices and releases.",
-        "Build test automation that uses vision-language models (VLMs) to check app behaviour from screen recordings."
+        "Adapting the Linux kernel to act as a network traffic controller, building on netlink.",
+        "Integrating the traffic controller into the QoE tests of Meta apps."
       ]
     },
     {
@@ -215,12 +215,11 @@
       ]
     },
     {
-      "name": "LLM & VLM Applications",
+      "name": "LLM Applications",
       "level": "Advanced",
       "keywords": [
         "LLM Agents",
         "Retrieval-Augmented Generation (RAG)",
-        "Vision-Language Models",
         "On-premise Deployment"
       ]
     },
@@ -230,6 +229,7 @@
       "keywords": [
         "Python",
         "C++",
+        "Linux Kernel Networking (netlink)",
         "JavaScript",
         "Docker",
         "Microservices",
