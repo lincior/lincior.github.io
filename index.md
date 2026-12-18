@@ -50,3 +50,9 @@ Thesis: *{{ e.thesis.title }}*{% if e.thesis.partner %}, with {{ e.thesis.partne
 {% for l in cv.languages %}
 - {{ l.language }}: {{ l.fluency }}
 {%- endfor %}
+
+{% if cv.interests %}
+## Interests
+
+{% for i in cv.interests %}{{ i.name }}{% unless forloop.last %} · {% endunless %}{% endfor %}
+{% endif %}
