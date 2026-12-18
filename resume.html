@@ -30,7 +30,7 @@ permalink: /resume/
 <body>
 <h1>{{ b.name }}</h1>
 <p class="label">{{ b.label }}</p>
-<p class="meta">{{ b.location.city }}, {{ b.location.countryCode }} · {{ b.email }} · {{ b.url | remove: "https://" }}{% for p in b.profiles %} · {{ p.url | remove: "https://www." | remove: "https://" }}{% endfor %}</p>
+<p class="meta">{% include location.html location=b.location %} · {{ b.email }} · {{ b.url | remove: "https://" }}{% for p in b.profiles %} · {{ p.url | remove: "https://www." | remove: "https://" }}{% endfor %}</p>
 
 <h2>Summary</h2>
 <p>{{ b.summary }}</p>
