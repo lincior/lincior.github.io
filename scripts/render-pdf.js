@@ -1,10 +1,10 @@
-// Render the built /resume/ page (from _data/curriculum-vitae.json) to assets/resume.pdf.
-// Usage: node scripts/render-pdf.js _site/resume/index.html assets/resume.pdf
+// Render the built /curriculum-vitae/ page (from _data/curriculum-vitae.json) to assets/curriculum-vitae.pdf.
+// Usage: node scripts/render-pdf.js _site/curriculum-vitae/index.html assets/curriculum-vitae.pdf
 const path = require('path');
 const { chromium } = require('playwright');
 
 (async () => {
-  const [input = '_site/resume/index.html', output = 'assets/resume.pdf'] = process.argv.slice(2);
+  const [input = '_site/curriculum-vitae/index.html', output = 'assets/curriculum-vitae.pdf'] = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.goto('file://' + path.resolve(input), { waitUntil: 'load' });

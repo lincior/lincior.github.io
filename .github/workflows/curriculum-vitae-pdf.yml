@@ -1,13 +1,13 @@
-name: Build resume PDF
+name: Build curriculum vitae PDF
 
-# Regenerates assets/resume.pdf from _data/curriculum-vitae.json and commits it back,
+# Regenerates assets/curriculum-vitae.pdf from _data/curriculum-vitae.json and commits it back,
 # so the PDF on the website always matches the JSON.
 on:
   push:
     branches: [main]
     paths:
       - _data/curriculum-vitae.json
-      - resume.html
+      - curriculum-vitae.html
       - _includes/**
       - scripts/render-pdf.js
   workflow_dispatch:
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: resume-pdf
+  group: curriculum-vitae-pdf
   cancel-in-progress: true
 
 jobs:
@@ -44,16 +44,16 @@ jobs:
         run: |
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
-          node scripts/render-pdf.js _site/resume/index.html assets/resume.pdf
+          node scripts/render-pdf.js _site/curriculum-vitae/index.html assets/curriculum-vitae.pdf
 
       - name: Commit PDF if it changed
         run: |
-          if git diff --quiet -- assets/resume.pdf; then
+          if [ -z "$(git status --porcelain -- assets/curriculum-vitae.pdf)" ]; then
             echo "PDF unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add assets/resume.pdf
-          git commit -m "Regenerate resume PDF from _data/curriculum-vitae.json"
+          git add assets/curriculum-vitae.pdf
+          git commit -m "Regenerate curriculum vitae PDF from _data/curriculum-vitae.json"
           git push
