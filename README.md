@@ -1,51 +1,17 @@
-# Bio
-Expert in computer vision (classical, neuromorphic), robotics, deep
-learning, LLM agents.
-Motivated by challenging problems, committed to continuous learning,
-highly organized. Experienced in both team and independent work.
-Available as contractor or consultant.
+# lincior.github.io
 
-Download my [resume](assets/resume.pdf).
+Personal website and CV of Riccardo Lincetto, served at <https://www.lincior.com> by GitHub Pages.
 
-# Contacts
-- [LinkedIn](https://www.linkedin.com/in/lincior)
-- [Email](mailto:riccardo.lincetto@gmail.com)
+## Single source of truth
 
-# Experience
-## Freelancer - extra projects
-February 2022 - now / Remote 🌍
+All CV content lives in [`_data/curriculum-vitae.json`](_data/curriculum-vitae.json), in the [JSON Resume](https://jsonresume.org/schema/) format (v1.0.0).
+Edit that file only; everything else is generated from it:
 
-Visual defect detection from image segmentation (data pipeline, model training); object detection for drone warehouse applications (data synthesis, training, on-device deployment, c++ inference post-processor); design and on-premise deployment of LLM-based RAG system.
-## Machine Learning Engineer - CGTrader
-February 2022 - now / Vilnius 🇱🇹
+- `index.md` renders the home page from `site.data["curriculum-vitae"]` (Liquid template, built by GitHub Pages).
+- `assets/curriculum-vitae.json.liquid` publishes the same data at `/assets/curriculum-vitae.json`.
 
-Generative AI research for 3D (text-to-3d, image-to-3d) and integration into cgdream.ai; early-stage BE design and build of cgdream.ai; at-scale image classification and aesthetics ranking projects; custom deployment process of ML models (containers, custom registry, API).
-## Computer Vision Engineer - Sportradar
-October 2021 - December 2021 / Ljubljana 🇸🇮 
+`education[].thesis` is an extra field (the schema allows extra fields there).
 
-Research on neural style transfer, from simulation to reality, and tests on data augmentation.
-## Computer Vision Engineer - Dronus
-September 2019 - September 2021 / Trieste 🇮🇹
+## Local preview
 
-Research and prototyping of computer vision and learning-based algorithms for drones navigation and applications. Work on optical flow and object detection on resource constrained settings. Sensors research for system design. Mechanical parts control on Arduino.
-## Tech Project Consultant - Akka
-April 2019 - August 2019 / Genève🇨🇭, Braunschweig 🇩🇪
-
-Functional owning (concept design and testing) of a fleet management service, namely driving efficiency report, for a big car manufacturing company.
-## Computational Imaging Intern - Sony
-September 2018 - March 2019 / EuTEC, Stuttgart 🇩🇪
-
-Internship and Master Thesis on multispectral data acquisition with event-based cameras. Use of events obtained from a spectral filter tuning to reconstruct the spectrum of the scene. Sensor tests and benchmark evaluation with simple reconstruction methods.
-
-# Education
-## Master's degree - Telecommunications Engineering
-Oct 2016 - Apr 2019 / UNIPD (Padua) 🇮🇹
-
-Score: 110 cum Laude / 110
-
-## Bachelor's degree - Information Engineering
-Oct 2013 - Nov 2016 / UNIPD (Padua) 🇮🇹
-
-Score: 98 / 110
-
-
+Open the folder in the dev container (`.devcontainer/`), which runs `bundle exec jekyll serve` on port 4000.

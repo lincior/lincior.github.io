@@ -1,0 +1,1 @@
+{%- assign loc = include.location -%}{%- if loc.city -%}{{ loc.city }}, {% endif -%}{{ site.data.countries[loc.countryCode] | default: loc.countryCode }}
