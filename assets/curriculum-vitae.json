@@ -34,7 +34,7 @@
       "summary": "Network traffic control for quality-of-experience (QoE) testing of Meta apps.",
       "highlights": [
         "Building applications that configure Linux traffic control over netlink, turning a Linux host into a network traffic controller.",
-        "Integrating the traffic controller into the QoE tests of Meta apps."
+        "Integrating the traffic controller into the automated QoE test pipelines of Meta apps."
       ]
     },
     {
@@ -47,7 +47,7 @@
       "summary": "Deliver end-to-end consulting projects across computer vision, deep learning, and LLM applications.",
       "highlights": [
         "Researched, tested and deployed computer vision services for a shop-the-look AdTech platform, including a visual recommender system linking user interactions to product catalogs.",
-        "Developed a multi-camera sensor fusion system using Kalman filters to aggregate asynchronous tracking data from overlapping event sensors, enabling continuous planar tracking.",
+        "Developed a multi-camera sensor fusion system on top of the DV event-camera libraries, using Kalman filters to aggregate asynchronous tracking data from overlapping event sensors and enable continuous planar tracking.",
         "Optimized data pipelines and distributed training loops, reducing segmentation model training time by 80% on large-scale datasets.",
         "Designed, developed, and deployed in 3 weeks an LLM-based assistant for a creator platform.",
         "Delivered a UI-enabled LLM-based lead-validation platform, including frontend and backend."
@@ -66,7 +66,7 @@
         "Led research on generative AI (image-to-3D), exceeding state-of-the-art benchmarks by 10% through curriculum learning and curated dataset management.",
         "Architected scalable microservices for a text-to-image platform (cgdream.ai), handling high-throughput inference requests.",
         "Increased marketplace revenue by over USD 100k in 6 months by training a 3D-model quality regressor used to rank search results.",
-        "Built and maintained a custom internal MLOps platform for a team of 5+ ML engineers."
+        "Built and maintained a custom internal MLOps platform for a team of 5+ ML engineers, including CI/CD pipelines to package and deploy models (containers, model registry, APIs)."
       ]
     },
     {
@@ -196,6 +196,7 @@
         "Image Segmentation",
         "Optical Flow Estimation",
         "Event-based Cameras",
+        "DV / dv-processing",
         "Sensor Fusion",
         "3D Reconstruction",
         "Neural Rendering",
@@ -249,7 +250,9 @@
         "JavaScript",
         "Docker",
         "Microservices",
-        "Model Serving"
+        "Model Serving",
+        "CI/CD (GitHub, GitLab, Gitea)",
+        "Prefect"
       ]
     },
     {
