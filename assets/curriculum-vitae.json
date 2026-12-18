@@ -6,11 +6,9 @@
     "image": "https://www.lincior.com/assets/profile.jpeg",
     "email": "riccardo.lincetto@lincior.com",
     "url": "https://www.lincior.com",
-    "summary": "Computer vision and deep learning engineer with 7+ years of experience in perception for drones, event-based vision, generative 3D and production machine learning. I take systems from research to deployment, both on edge hardware (NVIDIA Jetson, Qualcomm) and in the cloud.",
+    "summary": "Computer vision and deep learning engineer who builds complete systems: from models on embedded hardware and event cameras to Linux kernel networking and cloud services. 7+ years taking perception products from research to production.",
     "location": {
-      "city": "Milan",
-      "countryCode": "IT",
-      "region": "Lombardy"
+      "countryCode": "IT"
     },
     "profiles": [
       {
