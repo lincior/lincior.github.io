@@ -12,7 +12,7 @@ title: Riccardo Lincetto
 
 {{ b.summary }}
 
-{% for p in b.profiles %}[{{ p.network }}]({{ p.url }}) · {% endfor %}[Email](mailto:{{ b.email }}) · [Resume (PDF)](assets/resume.pdf) · [Resume (JSON)](assets/curriculum-vitae.json)
+{% for p in b.profiles %}[{{ p.network }}]({{ p.url }}) · {% endfor %}[Email](mailto:{{ b.email }}) · [CV (PDF)](assets/curriculum-vitae.pdf) · [CV (JSON)](assets/curriculum-vitae.json) · [Resume (PDF)](assets/resume.pdf)
 
 ## Experience
 {% for w in cv.work %}
