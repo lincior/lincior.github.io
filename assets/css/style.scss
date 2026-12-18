@@ -21,3 +21,101 @@ body {
     background-color: var(--main-background-color);
     color: var(--main-text-color);
 }
+/* Experience and education timeline (index.md) */
+.timeline {
+    position: relative;
+    margin: 0.5rem 0 1.5rem 0.4rem;
+    padding-left: 1.4rem;
+    border-left: 2px solid rgba(128, 128, 128, 0.35);
+}
+
+.tl-item {
+    position: relative;
+    margin: 0 0 0.9rem;
+}
+
+.tl-item::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.4rem - 6px);
+    top: 0.45rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--main-background-color, #fff);
+    border: 2px solid #0969da;
+}
+
+.tl-item[open]::before {
+    background: #0969da;
+}
+
+.tl-item > summary {
+    list-style: none;
+    cursor: pointer;
+    display: block;
+}
+
+.tl-item > summary::-webkit-details-marker {
+    display: none;
+}
+
+.tl-when {
+    display: block;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.tl-title::after {
+    content: "›";
+    display: inline-block;
+    margin-left: 0.4em;
+    opacity: 0.5;
+    transition: transform 0.15s ease;
+}
+
+.tl-item[open] .tl-title::after {
+    transform: rotate(90deg);
+}
+
+.tl-sub {
+    display: block;
+    font-size: 0.9em;
+    opacity: 0.75;
+}
+
+.tl-body {
+    margin-top: 0.4rem;
+    padding-bottom: 0.2rem;
+}
+
+.tl-body p {
+    margin: 0 0 0.4rem;
+}
+
+.tl-body ul {
+    margin: 0 0 0.4rem;
+}
+
+.tl-meta {
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.tl-toggle {
+    margin: -0.4rem 0 0.4rem;
+}
+
+.tl-toggle button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #0969da;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85em;
+}
+
+@media print {
+    .tl-toggle { display: none; }
+}
