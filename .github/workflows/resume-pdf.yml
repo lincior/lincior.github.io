@@ -1,0 +1,59 @@
+name: Build resume PDF
+
+# Regenerates assets/resume.pdf from _data/cv.json and commits it back,
+# so the PDF on the website always matches the JSON.
+on:
+  push:
+    branches: [main]
+    paths:
+      - _data/cv.json
+      - resume.html
+      - _includes/**
+      - scripts/render-pdf.js
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resume-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          LANG: C.UTF-8
+          LC_ALL: C.UTF-8
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Render PDF
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node scripts/render-pdf.js _site/resume/index.html assets/resume.pdf
+
+      - name: Commit PDF if it changed
+        run: |
+          if git diff --quiet -- assets/resume.pdf; then
+            echo "PDF unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add assets/resume.pdf
+          git commit -m "Regenerate resume PDF from _data/cv.json"
+          git push

@@ -9,6 +9,7 @@ Edit that file only; everything else is generated from it:
 
 - `index.md` renders the home page from `site.data.cv` (Liquid template, built by GitHub Pages).
 - `assets/curriculum-vitae.json` publishes the same data at `/assets/curriculum-vitae.json`.
+- `resume.html` renders a print-ready, ATS-friendly page at `/resume/`. The `Build resume PDF` workflow turns it into `assets/resume.pdf` and commits it whenever `_data/cv.json` changes on `main`.
 
 `education[].thesis` is an extra field (the schema allows extra fields there).
 

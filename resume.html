@@ -1,0 +1,63 @@
+---
+layout: null
+permalink: /resume/
+---
+{%- assign cv = site.data.cv -%}
+{%- assign b = cv.basics -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ b.name }} – Resume</title>
+<meta name="robots" content="noindex">
+<style>
+  /* ATS-friendly: one column, standard font, real text, no ligatures. */
+  @page { size: A4; margin: 14mm 16mm; }
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; }
+  body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; color: #111; max-width: 180mm; margin: 0 auto; }
+  h1 { font-size: 20pt; margin: 0; }
+  h2 { font-size: 12pt; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid #999; margin: 14pt 0 6pt; padding-bottom: 2pt; }
+  h3 { font-size: 10.5pt; margin: 8pt 0 0; }
+  p { margin: 2pt 0; }
+  ul { margin: 2pt 0 0; padding-left: 14pt; }
+  li { margin: 1pt 0; }
+  a { color: inherit; text-decoration: none; }
+  .label { font-size: 11.5pt; margin: 2pt 0 4pt; }
+  .meta { color: #444; }
+  .entry { break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>{{ b.name }}</h1>
+<p class="label">{{ b.label }}</p>
+<p class="meta">{{ b.location.city }}, {{ b.location.countryCode }} · {{ b.email }} · {{ b.url | remove: "https://" }}{% for p in b.profiles %} · {{ p.url | remove: "https://www." | remove: "https://" }}{% endfor %}</p>
+
+<h2>Summary</h2>
+<p>{{ b.summary }}</p>
+
+<h2>Experience</h2>
+{% for w in cv.work %}
+<div class="entry">
+<h3>{{ w.position }}, {{ w.name }}</h3>
+<p class="meta">{% include period.html start=w.startDate end=w.endDate %} · {{ w.location }}</p>
+{% if w.summary %}<p>{{ w.summary }}</p>{% endif %}
+{% if w.highlights %}<ul>{% for h in w.highlights %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endfor %}
+
+<h2>Education</h2>
+{% for e in cv.education %}
+<div class="entry">
+<h3>{{ e.studyType }}'s degree in {{ e.area }}, {{ e.institution }}</h3>
+<p class="meta">{% include period.html start=e.startDate end=e.endDate %}{% if e.score %} · Score: {{ e.score }}{% endif %}</p>
+{% if e.thesis %}<p>Thesis: {{ e.thesis.title }}{% if e.thesis.partner %}, with {{ e.thesis.partner }}{% endif %}</p>{% endif %}
+</div>
+{% endfor %}
+
+<h2>Skills</h2>
+<ul>{% for s in cv.skills %}<li><strong>{{ s.name }}</strong>: {{ s.keywords | join: ", " }}</li>{% endfor %}</ul>
+
+<h2>Languages</h2>
+<p>{% for l in cv.languages %}{{ l.language }} ({{ l.fluency }}){% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+</body>
+</html>
