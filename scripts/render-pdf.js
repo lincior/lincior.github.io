@@ -1,4 +1,4 @@
-// Render the built /resume/ page (from _data/cv.json) to assets/resume.pdf.
+// Render the built /resume/ page (from _data/curriculum-vitae.json) to assets/resume.pdf.
 // Usage: node scripts/render-pdf.js _site/resume/index.html assets/resume.pdf
 const path = require('path');
 const { chromium } = require('playwright');
