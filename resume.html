@@ -59,5 +59,10 @@ permalink: /resume/
 
 <h2>Languages</h2>
 <p>{% for l in cv.languages %}{{ l.language }} ({{ l.fluency }}){% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+
+{% if cv.interests %}
+<h2>Interests</h2>
+<p>{% for i in cv.interests %}{{ i.name }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+{% endif %}
 </body>
 </html>
