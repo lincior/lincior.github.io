@@ -138,14 +138,18 @@
       "endDate": "2019-04",
       "score": "110 cum Laude / 110",
       "courses": [
-        "Computer vision",
-        "Machine learning",
         "3D augmented reality",
+        "Antennas and wireless propagation",
         "Big data computing",
-        "Human data analytics",
-        "Network science",
+        "Computer vision",
+        "Optical fibres and guided propagation",
         "Game theory",
-        "Neurorehabilitation and brain-computer interfaces"
+        "Human data analytics",
+        "Machine learning",
+        "Network modeling",
+        "Network science",
+        "Neurorehabilitation and brain-computer interfaces",
+        "Telecommunications networks"
       ],
       "thesis": {
         "title": "Multispectral imaging with event-based cameras",
@@ -159,15 +163,28 @@
       "studyType": "Bachelor",
       "startDate": "2013-10",
       "endDate": "2016-11",
-      "score": "98 / 110"
-    }
-  ],
-  "publications": [
-    {
-      "name": "Multispectral imaging with event-based cameras",
-      "publisher": "University of Padua, Master's thesis (with Sony EuTEC, Stuttgart)",
-      "releaseDate": "2019-04",
-      "summary": "Spectral imaging with event-based cameras: events produced by tuning a spectral filter are used to reconstruct the spectrum of the scene. Includes tests and benchmarks of event sensors with simple reconstruction methods."
+      "score": "98 / 110",
+      "courses": [
+        "Data analysis",
+        "Calculus 1",
+        "Calculus 2",
+        "Computer architecture",
+        "Automatic control",
+        "Data structures and algorithms 1",
+        "Digital electronics",
+        "Electronics",
+        "Electrical circuits",
+        "Physics 1",
+        "Physics 2",
+        "Fundamentals of computer science",
+        "Theoretical computer science",
+        "Control systems laboratory",
+        "English language (B2)",
+        "Project management",
+        "Signals and systems",
+        "Systems and models",
+        "Telecommunications"
+      ]
     }
   ],
   "skills": [
