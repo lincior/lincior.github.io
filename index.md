@@ -1,7 +1,7 @@
 ---
 title: Riccardo Lincetto
 ---
-{%- assign cv = site.data.cv -%}
+{%- assign cv = site.data["curriculum-vitae"] -%}
 {%- assign b = cv.basics -%}
 
 # {{ b.name }}
