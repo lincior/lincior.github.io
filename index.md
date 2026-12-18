@@ -1,0 +1,52 @@
+---
+title: Riccardo Lincetto
+---
+{%- assign cv = site.data.cv -%}
+{%- assign b = cv.basics -%}
+
+# {{ b.name }}
+
+<img src="{{ "/assets/profile.jpeg" | relative_url }}" alt="{{ b.name }}" width="140" style="border-radius: 50%; float: right; margin-left: 1em;">
+
+**{{ b.label }}** · {{ b.location.city }}, {{ b.location.countryCode }}
+
+{{ b.summary }}
+
+{% for p in b.profiles %}[{{ p.network }}]({{ p.url }}) · {% endfor %}[Email](mailto:{{ b.email }}) · [Resume (PDF)](assets/resume.pdf) · [Resume (JSON)](assets/curriculum-vitae.json)
+
+## Experience
+{% for w in cv.work %}
+### {{ w.position }} · [{{ w.name }}]({{ w.url }})
+{% include period.html start=w.startDate end=w.endDate %} · {{ w.location }}
+
+{% if w.summary %}{{ w.summary }}{% endif %}
+{% for h in w.highlights %}
+- {{ h }}
+{%- endfor %}
+{% endfor %}
+
+## Education
+{% for e in cv.education %}
+### {{ e.studyType }}'s degree in {{ e.area }} · [{{ e.institution }}]({{ e.url }})
+{% include period.html start=e.startDate end=e.endDate %}{% if e.score %} · Score: {{ e.score }}{% endif %}
+{% if e.thesis %}
+Thesis: *{{ e.thesis.title }}*{% if e.thesis.partner %}, with {{ e.thesis.partner }}{% endif %}
+{% endif %}
+{% endfor %}
+
+{% if cv.publications %}
+## Publications
+{% for p in cv.publications %}
+- {% if p.url %}[*{{ p.name }}*]({{ p.url }}){% else %}*{{ p.name }}*{% endif %}, {{ p.publisher }}, {% include month.html date=p.releaseDate %}
+{%- endfor %}
+{% endif %}
+
+## Skills
+{% for s in cv.skills %}
+- **{{ s.name }}** ({{ s.level }}): {{ s.keywords | join: ", " }}
+{%- endfor %}
+
+## Languages
+{% for l in cv.languages %}
+- {{ l.language }}: {{ l.fluency }}
+{%- endfor %}

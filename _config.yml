@@ -1,0 +1,8 @@
+# The page content is generated from _data/cv.json (JSON Resume format).
+title: Riccardo Lincetto
+description: Computer vision and deep learning engineer
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

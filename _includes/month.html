@@ -1,0 +1,4 @@
+{%- assign parts = include.date | split: "-" -%}
+{%- assign months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+{%- if parts.size > 1 -%}{%- assign m = parts[1] | plus: 0 | minus: 1 -%}{{ months[m] }} {% endif -%}
+{{ parts[0] }}
