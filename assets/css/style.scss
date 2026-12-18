@@ -119,3 +119,16 @@ body {
 @media print {
     .tl-toggle { display: none; }
 }
+
+/* Design C: cards */
+.timeline { border-left: none; padding-left: 0; margin-left: 0; }
+.tl-item { border: 1px solid rgba(128,128,128,0.3); border-radius: 10px; padding: 0.8rem 1rem; margin: 0 0 0.7rem;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease; }
+.tl-item:hover { border-color: #0969da; }
+.tl-item[open] { border-color: #0969da; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.tl-item::before { display: none; }
+.tl-item > summary { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; }
+.tl-title { order: 1; flex: 1 1 auto; }
+.tl-when { order: 2; display: inline; white-space: nowrap; }
+.tl-sub { order: 3; flex-basis: 100%; }
+.tl-body { border-top: 1px solid rgba(128,128,128,0.2); margin-top: 0.6rem; padding-top: 0.6rem; }
