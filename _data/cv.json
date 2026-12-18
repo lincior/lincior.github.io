@@ -244,6 +244,7 @@
       "keywords": [
         "Python",
         "C++",
+        "Rust (learning)",
         "Linux Networking (netlink, traffic control)",
         "JavaScript",
         "Docker",
@@ -279,6 +280,9 @@
     }
   ],
   "interests": [
+    {
+      "name": "Healthcare technology"
+    },
     {
       "name": "Volleyball"
     },
