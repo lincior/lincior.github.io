@@ -6,7 +6,7 @@
     "image": "https://www.lincior.com/assets/profile.jpeg",
     "email": "riccardo.lincetto@lincior.com",
     "url": "https://www.lincior.com",
-    "summary": "Computer vision and deep learning engineer who builds complete systems: from models on embedded hardware and event cameras to Linux kernel networking and cloud services. 7+ years taking perception products from research to production.",
+    "summary": "Computer vision and deep learning engineer who builds complete systems: from models on embedded hardware and event cameras to Linux networking and cloud services. 7+ years taking perception products from research to production.",
     "location": {
       "countryCode": "IT"
     },
@@ -33,7 +33,7 @@
       "startDate": "2026-04",
       "summary": "Network traffic control for quality-of-experience (QoE) testing of Meta apps.",
       "highlights": [
-        "Adapting the Linux kernel to act as a network traffic controller, building on netlink.",
+        "Building applications that configure Linux traffic control over netlink, turning a Linux host into a network traffic controller.",
         "Integrating the traffic controller into the QoE tests of Meta apps."
       ]
     },
@@ -227,7 +227,7 @@
       "keywords": [
         "Python",
         "C++",
-        "Linux Kernel Networking (netlink)",
+        "Linux Networking (netlink, traffic control)",
         "JavaScript",
         "Docker",
         "Microservices",
