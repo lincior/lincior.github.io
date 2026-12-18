@@ -1,0 +1,56 @@
+name: Validate CV
+
+# Checks that the CV data matches the JSON Resume schema and that the site
+# (home page, JSON endpoint, curriculum vitae page) still builds.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - _data/**
+      - index.md
+      - curriculum-vitae.html
+      - _includes/**
+      - _config.yml
+      - scripts/validate-cv.py
+      - .github/workflows/validate-cv.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate JSON against the schema
+        run: |
+          pip install --quiet "jsonschema>=4"
+          python scripts/validate-cv.py _data/curriculum-vitae.json
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          LANG: C.UTF-8
+          LC_ALL: C.UTF-8
+
+      - name: Check generated JSON matches the source
+        run: |
+          python - <<'PY'
+          import json
+          src = json.load(open("_data/curriculum-vitae.json"))
+          out = json.load(open("_site/assets/curriculum-vitae.json"))
+          assert src == out, "published JSON differs from _data/curriculum-vitae.json"
+          print("published JSON matches the source")
+          PY
