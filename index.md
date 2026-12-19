@@ -16,18 +16,18 @@ title: Riccardo Lincetto
 
 ## Experience
 
-<p class="tl-toggle"><button type="button" data-expand="all">Expand all</button></p>
+<p class="tl-toggle">Click an entry to see the details · <button type="button" data-expand="all">Expand all</button></p>
 
 <div class="timeline">
 {%- for w in cv.work %}
 <details class="tl-item">
   <summary>
     <span class="tl-when">{% include period.html start=w.startDate end=w.endDate %}</span>
-    <span class="tl-title"><strong>{{ w.position }}</strong> · {% if w.url %}<a href="{{ w.url }}">{{ w.name }}</a>{% else %}{{ w.name }}{% endif %}</span>
+    <span class="tl-title"><strong>{{ w.position }}</strong> · {{ w.name }}<span class="tl-more" aria-hidden="true"></span></span>
     {%- if w.description %}<span class="tl-sub">{{ w.description }}</span>{% endif %}
   </summary>
   <div class="tl-body">
-    {%- if w.location %}<p class="tl-meta">{{ w.location }}</p>{% endif %}
+    {%- if w.location or w.url %}<p class="tl-meta">{{ w.location }}{% if w.location and w.url %} · {% endif %}{% if w.url %}<a href="{{ w.url }}">{{ w.url | remove: "https://" | remove: "www." | remove: "/" }}</a>{% endif %}</p>{% endif %}
     {%- if w.summary %}<p>{{ w.summary }}</p>{% endif %}
     {%- if w.highlights %}
     <ul>{% for h in w.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
@@ -44,7 +44,7 @@ title: Riccardo Lincetto
 <details class="tl-item">
   <summary>
     <span class="tl-when">{% include period.html start=e.startDate end=e.endDate %}</span>
-    <span class="tl-title"><strong>{{ e.studyType }}'s degree in {{ e.area }}</strong> · {% if e.url %}<a href="{{ e.url }}">{{ e.institution }}</a>{% else %}{{ e.institution }}{% endif %}</span>
+    <span class="tl-title"><strong>{{ e.studyType }}'s degree in {{ e.area }}</strong> · {{ e.institution }}<span class="tl-more" aria-hidden="true"></span></span>
   </summary>
   <div class="tl-body">
     {%- if e.score %}<p class="tl-meta">Score: {{ e.score }}</p>{% endif %}
