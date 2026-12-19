@@ -71,6 +71,13 @@ permalink: /curriculum-vitae/
 {% endfor %}
 </section>
 
+<section class="entry">
+<h2>Skills</h2>
+<dl class="grid">{% for s in cv.skills %}
+  <dt>{{ s.name }}</dt><dd>{{ s.keywords | join: ", " }}</dd>{% endfor %}
+</dl>
+</section>
+
 <section>
 <h2>Education</h2>
 {% for e in cv.education %}
@@ -83,13 +90,6 @@ permalink: /curriculum-vitae/
   {% if e.thesis %}<p class="summary">Thesis: {{ e.thesis.title }}{% if e.thesis.partner %}, with {{ e.thesis.partner }}{% endif %}</p>{% endif %}
 </div>
 {% endfor %}
-</section>
-
-<section class="entry">
-<h2>Skills</h2>
-<dl class="grid">{% for s in cv.skills %}
-  <dt>{{ s.name }}</dt><dd>{{ s.keywords | join: ", " }}</dd>{% endfor %}
-</dl>
 </section>
 
 <section class="entry">

@@ -25,6 +25,11 @@ title: Riccardo Lincetto
 {%- endfor %}
 {% endfor %}
 
+## Skills
+{% for s in cv.skills %}
+- **{{ s.name }}** ({{ s.level }}): {{ s.keywords | join: ", " }}
+{%- endfor %}
+
 ## Education
 {% for e in cv.education %}
 ### {{ e.studyType }}'s degree in {{ e.area }} · [{{ e.institution }}]({{ e.url }})
@@ -40,11 +45,6 @@ Thesis: *{{ e.thesis.title }}*{% if e.thesis.partner %}, with {{ e.thesis.partne
 - {% if p.url %}[*{{ p.name }}*]({{ p.url }}){% else %}*{{ p.name }}*{% endif %}, {{ p.publisher }}, {% include month.html date=p.releaseDate %}
 {%- endfor %}
 {% endif %}
-
-## Skills
-{% for s in cv.skills %}
-- **{{ s.name }}** ({{ s.level }}): {{ s.keywords | join: ", " }}
-{%- endfor %}
 
 ## Languages
 {% for l in cv.languages %}
