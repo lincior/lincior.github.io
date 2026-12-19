@@ -3,10 +3,11 @@
   "basics": {
     "name": "Riccardo Lincetto",
     "label": "Computer Vision & Deep Learning Engineer",
+    "experienceSince": "2019-04",
     "image": "https://www.lincior.com/assets/profile.jpeg",
     "email": "riccardo.lincetto@lincior.com",
     "url": "https://www.lincior.com",
-    "summary": "Computer vision and deep learning engineer who builds complete systems: from models on embedded hardware and event cameras to Linux networking and cloud services. 7+ years taking perception products from research to production.",
+    "summary": "Computer vision and deep learning engineer who builds complete systems: from models on embedded hardware and event cameras to Linux networking and cloud services, taking perception products from research to production.",
     "location": {
       "countryCode": "IT"
     },

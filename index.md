@@ -8,7 +8,7 @@ title: Riccardo Lincetto
 
 <img src="{{ "/assets/profile.jpeg" | relative_url }}" alt="{{ b.name }}" width="140" style="border-radius: 50%; float: right; margin-left: 1em;">
 
-**{{ b.label }}** · {% include location.html location=b.location %}
+**{{ b.label }}**{% if b.experienceSince %} · {% include years.html since=b.experienceSince %} years of experience{% endif %} · {% include location.html location=b.location %}
 
 {{ b.summary }}
 

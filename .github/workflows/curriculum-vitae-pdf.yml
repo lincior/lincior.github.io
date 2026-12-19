@@ -11,6 +11,10 @@ on:
       - _includes/**
       - scripts/render-pdf.js
   workflow_dispatch:
+  # Monthly rebuild so computed values (e.g. years of experience) stay current;
+  # the PDF commit also triggers a GitHub Pages rebuild of the home page.
+  schedule:
+    - cron: '0 6 1 * *'
 
 permissions:
   contents: write
