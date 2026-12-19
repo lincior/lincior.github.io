@@ -47,7 +47,7 @@ permalink: /curriculum-vitae/
 <body>
 <header>
   <h1>{{ b.name }}</h1>
-  <p class="label">{{ b.label }}{% if b.experienceSince %} · {% include years.html since=b.experienceSince %} years of experience{% endif %}</p>
+  <p class="label">{{ b.label }}</p>
   <p class="contact">{% include location.html location=b.location %} · {{ b.email }} · {{ b.url | remove: "https://" }}{% for p in b.profiles %} · {{ p.url | remove: "https://www." | remove: "https://" }}{% endfor %}</p>
 </header>
 

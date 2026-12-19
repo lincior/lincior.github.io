@@ -1,9 +1,0 @@
-{%- comment -%} Whole years since include.since ("YYYY-MM"), at build time, e.g. "7+". {%- endcomment -%}
-{%- assign s = include.since | split: "-" -%}
-{%- assign now_y = site.time | date: "%Y" | plus: 0 -%}
-{%- assign now_m = site.time | date: "%m" | plus: 0 -%}
-{%- assign start_y = s[0] | plus: 0 -%}
-{%- assign start_m = s[1] | default: "1" | plus: 0 -%}
-{%- assign years = now_y | minus: start_y -%}
-{%- if now_m < start_m -%}{%- assign years = years | minus: 1 -%}{%- endif -%}
-{{ years }}+
