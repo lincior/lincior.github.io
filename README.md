@@ -20,7 +20,7 @@ Open the folder in the dev container (`.devcontainer/`), which runs `bundle exec
 ## Reading log
 
 `/reading-log/` lists papers from one Zotero collection (or tag), with your Zotero notes as the takeaway and your manual tags as topics.
-The `Sync reading log from Zotero` workflow runs daily (and on demand from the Actions tab). It calls the [Zotero Web API](https://www.zotero.org/support/dev/web_api/v3/start) through `scripts/zotero-reading-log.py`, writes `_data/reading-log.json` and commits it when it changed. Only the chosen collection or tag is read, so the rest of the library stays private. The home page links the reading log once it has at least one entry.
+The `Sync reading log from Zotero` workflow runs weekly on Mondays (and on demand from the Actions tab). It calls the [Zotero Web API](https://www.zotero.org/support/dev/web_api/v3/start) through `scripts/zotero-reading-log.py`, writes `_data/reading-log.json` and commits it when it changed. Only the chosen collection or tag is read, so the rest of the library stays private. The home page links the reading log once it has at least one entry.
 
 Setup, once:
 
