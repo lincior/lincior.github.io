@@ -1,9 +1,73 @@
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CCFK88YJ4S"></script>
+<!-- Google Analytics 4, loaded only after explicit consent (GDPR). -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  (function () {
+    var GA_ID = 'G-CCFK88YJ4S';
+    var KEY = 'analytics-consent'; // 'granted' | 'denied'
 
-  gtag('config', 'G-CCFK88YJ4S');
+    function loadAnalytics() {
+      if (window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', GA_ID, { anonymize_ip: true });
+    }
+
+    function save(choice) {
+      try { localStorage.setItem(KEY, choice); } catch (e) {}
+      var banner = document.getElementById('consent-banner');
+      if (banner) banner.remove();
+      if (choice === 'granted') loadAnalytics();
+      else if (window.__gaLoaded) location.reload(); // stop tracking that already started
+    }
+
+    function showBanner() {
+      if (document.getElementById('consent-banner')) return;
+      var b = document.createElement('div');
+      b.id = 'consent-banner';
+      b.setAttribute('role', 'dialog');
+      b.setAttribute('aria-label', 'Cookie consent');
+      b.innerHTML =
+        '<p>This site uses Google Analytics cookies to count visits. They are set only if you accept. ' +
+        '<a href="{{ "/privacy/" | relative_url }}">Privacy policy</a></p>' +
+        '<div><button type="button" data-c="denied">Reject</button>' +
+        '<button type="button" data-c="granted">Accept</button></div>';
+      b.addEventListener('click', function (ev) {
+        var c = ev.target.getAttribute && ev.target.getAttribute('data-c');
+        if (c) save(c);
+      });
+      document.body.appendChild(b);
+    }
+
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    if (stored === 'granted') loadAnalytics();
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (stored !== 'granted' && stored !== 'denied') showBanner();
+      var link = document.createElement('p');
+      link.id = 'consent-footer';
+      link.innerHTML = '<a href="{{ "/privacy/" | relative_url }}">Privacy</a> · <a href="#" id="consent-settings">Cookie settings</a>';
+      (document.querySelector('.container-lg') || document.body).appendChild(link);
+      document.getElementById('consent-settings').addEventListener('click', function (ev) {
+        ev.preventDefault();
+        showBanner();
+      });
+    });
+  })();
 </script>
+<style>
+  #consent-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; max-width: 40rem; margin: 0 auto; padding: 1rem;
+    display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    background: var(--main-background-color, #fff); color: var(--main-text-color, #111);
+    border: 1px solid #8884; border-radius: 8px; box-shadow: 0 4px 16px #0003; z-index: 1000; font-size: 14px; }
+  #consent-banner p { margin: 0; flex: 1 1 18rem; }
+  #consent-banner button { margin-left: .5rem; padding: .4rem 1rem; border-radius: 6px; border: 1px solid #8888; cursor: pointer;
+    background: transparent; color: inherit; font: inherit; }
+  #consent-banner button[data-c="granted"] { background: #0969da; border-color: #0969da; color: #fff; }
+  #consent-footer { margin-top: 2rem; font-size: 13px; opacity: .8; }
+</style>
