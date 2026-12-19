@@ -1,0 +1,90 @@
+---
+layout: default
+title: Reading log · Riccardo Lincetto
+permalink: /reading-log/
+---
+{%- assign log = site.data["reading-log"] -%}
+{%- assign all_tags = "" | split: "" -%}
+{%- for e in log -%}{%- assign all_tags = all_tags | concat: e.tags -%}{%- endfor -%}
+{%- assign all_tags = all_tags | uniq | sort_natural -%}
+
+<h1>Reading log</h1>
+
+<p>Papers I have read, with my own notes. It is synced from my Zotero library{% if log.size > 0 %} and lists {{ log.size }} {% if log.size == 1 %}entry{% else %}entries{% endif %}{% endif %}.</p>
+
+{% if log.size == 0 %}
+<p class="rl-empty">Nothing here yet. Check back soon.</p>
+{% else %}
+<div class="rl-filters">
+  <input type="search" id="rl-search" placeholder="Search titles, authors, notes…" aria-label="Search the reading log">
+  {%- if all_tags.size > 0 %}
+  <div class="rl-tags" role="group" aria-label="Filter by topic">
+    <button type="button" class="rl-tag is-active" data-tag="">All</button>
+    {%- for t in all_tags %}
+    <button type="button" class="rl-tag" data-tag="{{ t | escape }}">{{ t | escape }}</button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <p class="rl-count" aria-live="polite"></p>
+</div>
+
+<div class="rl-list">
+{%- for e in log %}
+<article class="rl-card" data-tags="{{ e.tags | join: '|' | escape }}">
+  <header>
+    <h3 class="rl-title">{% if e.url %}<a href="{{ e.url | escape }}">{{ e.title | escape }}</a>{% else %}{{ e.title | escape }}{% endif %}</h3>
+    <p class="rl-meta">
+      {%- if e.authors.size > 3 %}{{ e.authors | slice: 0, 3 | join: ", " | escape }} et al.{% else %}{{ e.authors | join: ", " | escape }}{% endif -%}
+      {%- if e.venue %} · <em>{{ e.venue | escape }}</em>{% endif -%}
+      {%- if e.year %} · {{ e.year }}{% endif -%}
+      {%- if e.arxiv %} · <a href="https://arxiv.org/abs/{{ e.arxiv }}">arXiv:{{ e.arxiv }}</a>{% endif -%}
+    </p>
+  </header>
+  {%- if e.notes.size > 0 %}
+  <div class="rl-notes">{% for n in e.notes %}<p>{{ n | escape }}</p>{% endfor %}</div>
+  {%- endif %}
+  {%- if e.abstract %}
+  <details class="rl-abstract"><summary>Abstract</summary><p>{{ e.abstract | escape }}</p></details>
+  {%- endif %}
+  <footer>
+    {%- for t in e.tags %}<button type="button" class="rl-chip" data-tag="{{ t | escape }}">{{ t | escape }}</button>{% endfor -%}
+    {%- if e.added %}<span class="rl-added">Read {{ e.added | date: "%b %Y" }}</span>{% endif -%}
+  </footer>
+</article>
+{%- endfor %}
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.rl-card'));
+    var search = document.getElementById('rl-search');
+    var count = document.querySelector('.rl-count');
+    var buttons = document.querySelectorAll('.rl-tag');
+    var active = '';
+
+    function apply() {
+      var q = search.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (c) {
+        var tags = c.getAttribute('data-tags').split('|');
+        var ok = (!active || tags.indexOf(active) !== -1) && (!q || c.textContent.toLowerCase().indexOf(q) !== -1);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      count.textContent = (q || active) ? shown + ' of ' + cards.length + ' shown' : '';
+    }
+
+    function setTag(tag) {
+      active = active === tag ? '' : tag;
+      buttons.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tag') === active); });
+      apply();
+    }
+
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setTag(b.getAttribute('data-tag')); }); });
+    document.querySelectorAll('.rl-chip').forEach(function (b) {
+      b.addEventListener('click', function () { setTag(b.getAttribute('data-tag')); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+    search.addEventListener('input', apply);
+  });
+</script>
+{% endif %}

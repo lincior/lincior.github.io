@@ -16,3 +16,21 @@ Edit that file only; everything else is generated from it:
 ## Local preview
 
 Open the folder in the dev container (`.devcontainer/`), which runs `bundle exec jekyll serve` on port 4000.
+
+## Reading log
+
+`/reading-log/` lists papers from one Zotero collection (or tag), with your Zotero notes as the takeaway and your manual tags as topics.
+The `Sync reading log from Zotero` workflow runs daily (and on demand from the Actions tab). It calls the [Zotero Web API](https://www.zotero.org/support/dev/web_api/v3/start) through `scripts/zotero-reading-log.py`, writes `_data/reading-log.json` and commits it when it changed. Only the chosen collection or tag is read, so the rest of the library stays private. The home page links the reading log once it has at least one entry.
+
+Setup, once:
+
+1. In Zotero, make a collection such as `Reading log` and put the papers you want public in it. Child notes on those items are published as your takeaway, so keep private notes elsewhere, or set `ZOTERO_NOTE_TAG` to publish only notes with that tag. Sync Zotero so the items reach zotero.org.
+2. At <https://www.zotero.org/settings/keys>, note "Your user ID" and create a key with read-only library access ("Allow library access", nothing else).
+3. In the repo, Settings › Secrets and variables › Actions:
+   - Secret `ZOTERO_API_KEY`: the key.
+   - Variable `ZOTERO_USER_ID`: the numeric user ID.
+   - Variable `ZOTERO_COLLECTION`: the collection name (or its 8-character key). Leave it unset to use a tag instead, set by `ZOTERO_TAG` (default `reading-log`).
+   - Optional variables: `ZOTERO_NOTE_TAG`, and `ZOTERO_LIBRARY_TYPE=groups` for a group library.
+4. Run the workflow once from the Actions tab.
+
+The workflow is skipped while `ZOTERO_USER_ID` is unset. Automatic tags (the subject tags imported from arXiv or publishers) are left out, and so is the selection tag itself.
