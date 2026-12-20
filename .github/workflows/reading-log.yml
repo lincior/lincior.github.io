@@ -1,6 +1,6 @@
 name: Sync reading log from Zotero
 
-# Pulls the public reading-log collection (or tag) from the Zotero Web API into
+# Pulls the Zotero items tagged "public" from the Zotero Web API into
 # _data/reading-log.json and commits it when it changed. See README.md for setup.
 on:
   schedule:
@@ -30,10 +30,6 @@ jobs:
         run: python scripts/zotero-reading-log.py _data/reading-log.json
         env:
           ZOTERO_USER_ID: ${{ vars.ZOTERO_USER_ID }}
-          ZOTERO_COLLECTION: ${{ vars.ZOTERO_COLLECTION }}
-          ZOTERO_TAG: ${{ vars.ZOTERO_TAG }}
-          ZOTERO_NOTE_TAG: ${{ vars.ZOTERO_NOTE_TAG }}
-          ZOTERO_LIBRARY_TYPE: ${{ vars.ZOTERO_LIBRARY_TYPE }}
           ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
 
       - name: Commit if it changed
