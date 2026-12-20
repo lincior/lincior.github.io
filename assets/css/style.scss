@@ -167,3 +167,26 @@ body {
 .tl-when { order: 2; display: inline; white-space: nowrap; }
 .tl-sub { order: 3; flex-basis: 100%; }
 .tl-body { border-top: 1px solid rgba(128,128,128,0.2); margin-top: 0.6rem; padding-top: 0.6rem; }
+
+/* Reading log (reads.html) */
+.rl-filters { margin: 1rem 0; }
+#rl-search { width: 100%; box-sizing: border-box; padding: 0.5rem 0.7rem; font: inherit; color: inherit;
+  background: transparent; border: 1px solid rgba(128,128,128,0.4); border-radius: 8px; }
+#rl-search:focus { outline: 2px solid #0969da; outline-offset: 1px; border-color: #0969da; }
+.rl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.rl-tag, .rl-chip { font: inherit; font-size: 0.8em; line-height: 1.6; padding: 0 0.7em; cursor: pointer;
+  color: #0969da; background: transparent; border: 1px solid rgba(9,105,218,0.45); border-radius: 999px; }
+.rl-tag:hover, .rl-chip:hover, .rl-tag.is-active { background: #0969da; color: #fff; }
+.rl-count { font-size: 0.85em; opacity: 0.7; margin: 0.4rem 0 0; min-height: 1.2em; }
+.rl-card { border: 1px solid rgba(128,128,128,0.3); border-radius: 10px; padding: 0.8rem 1rem; margin: 0 0 0.8rem;
+  transition: border-color 0.15s ease; }
+.rl-card:hover { border-color: #0969da; }
+.rl-card .rl-title { margin: 0; padding: 0; border: 0; font-size: 1.05em; }
+.rl-meta { font-size: 0.85em; opacity: 0.75; margin: 0.2rem 0 0; }
+.rl-notes { margin-top: 0.6rem; padding-left: 0.8rem; border-left: 3px solid #0969da; }
+.rl-notes p { margin: 0 0 0.3rem; }
+.rl-abstract { margin-top: 0.5rem; font-size: 0.9em; }
+.rl-abstract summary { cursor: pointer; color: #0969da; }
+.rl-abstract p { margin: 0.3rem 0 0; opacity: 0.85; }
+.rl-card footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; }
+.rl-added { margin-left: auto; font-size: 0.8em; opacity: 0.6; }

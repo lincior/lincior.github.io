@@ -16,3 +16,17 @@ Edit that file only; everything else is generated from it:
 ## Local preview
 
 Open the folder in the dev container (`.devcontainer/`), which runs `bundle exec jekyll serve` on port 4000.
+
+## Reading log
+
+`/reads/` (`reads.html`) lists the Zotero items tagged `public`, with your Zotero notes as the takeaway and your other Zotero tags (yours and automatic ones) as topics.
+The `Sync reading log from Zotero` workflow runs weekly at midnight between Sunday and Monday, Milan time (and on demand from the Actions tab). It calls the [Zotero Web API](https://www.zotero.org/support/dev/web_api/v3/start) through `scripts/zotero-reading-log.py`, writes `_data/reading-log.json` and commits it when it changed. Only items tagged `public` are read, so the rest of the library stays private. The home page links the reading log once it has at least one entry.
+
+Setup, once:
+
+1. In Zotero, tag the papers you want public with `public` and sync. All child notes on those items are published.
+2. At <https://www.zotero.org/settings/keys>, note "Your user ID" and create a key with read-only library access ("Allow library access", nothing else).
+3. In the repo, Settings › Secrets and variables › Actions: add the secret `ZOTERO_API_KEY` (the key) and the variable `ZOTERO_USER_ID` (the numeric user ID).
+4. Run the workflow once from the Actions tab.
+
+The workflow is skipped while `ZOTERO_USER_ID` is unset.
