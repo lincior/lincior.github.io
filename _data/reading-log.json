@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "key": "GWWQNEEY",
+    "title": "Proving and Improving the Platonic Representation Hypothesis with JEPAs",
+    "authors": [
+      "Randall Balestriero",
+      "Yann LeCun"
+    ],
+    "year": "2026",
+    "venue": "arXiv",
+    "type": "preprint",
+    "url": "http://arxiv.org/abs/2610.39302",
+    "arxiv": "2610.39302",
+    "abstract": "Whether models trained on different modalities converge to the same representation of the world is central to AI. The Platonic Representation Hypothesis (PRH) conjectures that they do as they scale, but without a proof it offers neither a guarantee nor a recipe. We turn the hypothesis into a theorem. First, we prove a \\emph{Platonic Representation Theorem}: Joint-Embedding Predictive Architectures (JEPAs) trained separately on any number of modalities learn the same representation up to one rotation whenever their positive pairs are two observations of one scene--\\emph{good views}--and their misalignment is bounded otherwise. Second, we show that next-token prediction is a JEPA with \\emph{bad views}, parts of a single document, which explains why language models align with vision only through scale. Third, we validate the theory from 145k captions to the texts of 940M web images, and uncover a scaling law of alignment that predicts unseen runs within seed noise. Good views need 42 times fewer training samples than next-token prediction on the same corpus to reach the same alignment, and a 109M-parameter text JEPA aligns with DINOv2 and CLIP's image encoders better than every language model we evaluated, up to 72B parameters, and than CLIP's text encoder: next-token prediction is a remarkably inefficient route to platonic representations. As a showcase, one rotation turns separately trained encoders into an image captioner (CIDEr .838 on COCO). Even that rotation needs no pair: on the latest pair-free benchmark, our text JEPA beats every zero-shot accuracy reported with language models up to 8B parameters, e.g., 64\\% against at most 56\\% top-5 on ImageNet-100. Positive views, and not scale alone, are thus the lever to build platonic representations.",
+    "tags": [
+      "Computer Science - Artificial Intelligence",
+      "Computer Science - Computer Vision and Pattern Recognition",
+      "Statistics - Machine Learning"
+    ],
+    "notes": [],
+    "added": "2026-12-17T21:35:19Z"
+  },
+  {
+    "key": "8URTV72G",
+    "title": "A Path Towards Autonomous Machine Intelligence Version 0.9.2, 2022-06-27",
+    "authors": [
+      "Yann LeCun"
+    ],
+    "year": "2022",
+    "venue": null,
+    "type": "conferencePaper",
+    "url": "https://www.semanticscholar.org/paper/A-Path-Towards-Autonomous-Machine-Intelligence-LeCun-Courant/775f42ed458b8c5b0f2094ea4ff5b64c557b1a34",
+    "arxiv": null,
+    "abstract": "How could machines learn as efficiently as humans and animals? How could machines learn to reason and plan? How could machines learn representations of percepts and action plans at multiple levels of abstraction, enabling them to reason, predict, and plan at multiple time horizons? This position paper proposes an architecture and training paradigms with which to construct autonomous intelligent agents. It combines concepts such as configurable predictive world model, behavior driven through intrinsic motivation, and hierarchical joint embedding architectures trained with self-supervised learning.",
+    "tags": [],
+    "notes": [
+      "[TLDR] This position paper proposes an architecture and training paradigms with which to construct autonomous intelligent agents that combines concepts such as configurable predictive world model, behavior driven through intrinsic motivation, and hierarchical joint embedding architectures trained with self-supervised learning."
+    ],
+    "added": "2026-03-28T10:54:57Z"
+  },
+  {
+    "key": "SM6VZLAQ",
+    "title": "A Survey of Neuromorphic Computing and Neural Networks in Hardware",
+    "authors": [
+      "Catherine D. Schuman",
+      "Thomas E. Potok",
+      "Robert M. Patton",
+      "J. Douglas Birdwell",
+      "Mark E. Dean",
+      "Garrett S. Rose",
+      "James S. Plank"
+    ],
+    "year": "2017",
+    "venue": "arXiv",
+    "type": "preprint",
+    "url": "http://arxiv.org/abs/1705.06963",
+    "arxiv": "1705.06963",
+    "abstract": "Neuromorphic computing has come to refer to a variety of brain-inspired computers, devices, and models that contrast the pervasive von Neumann computer architecture. This biologically inspired approach has created highly connected synthetic neurons and synapses that can be used to model neuroscience theories as well as solve challenging machine learning problems. The promise of the technology is to create a brainlike ability to learn and adapt, but the technical challenges are signiﬁcant, starting with an accurate neuroscience model of how the brain works, to ﬁnding materials and engineering breakthroughs to build devices to support these models, to creating a programming framework so the systems can learn, to creating applications with brain-like capabilities. In this work, we provide a comprehensive survey of the research and motivations for neuromorphic computing over its history. We begin with a 35-year review of the motivations and drivers of neuromorphic computing, then look at the major research areas of the ﬁeld, which we deﬁne as neuro-inspired models, algorithms and learning approaches, hardware and devices, supporting systems, and ﬁnally applications. We conclude with a broad discussion on the major research topics that need to be addressed in the coming years to see the promise of neuromorphic computing fulﬁlled. The goals of this work are to provide an exhaustive review of the research conducted in neuromorphic computing since the inception of the term, and to motivate further work by illuminating gaps in the ﬁeld where new research is needed.",
+    "tags": [
+      "Computer Science - Neural and Evolutionary Computing",
+      "Neuromorphic",
+      "read",
+      "survey"
+    ],
+    "notes": [],
+    "added": "2021-12-16T23:10:56Z"
+  }
+]
