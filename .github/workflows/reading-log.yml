@@ -7,8 +7,6 @@ on:
     - cron: '0 0 * * 1'  # weekly, midnight between Sunday and Monday, Milan time
       timezone: Europe/Rome
   workflow_dispatch:
-  push:  # TEMPORARY trial run from the PR branch; remove before merging
-    branches: [claude/project-thread-z3yoka]
 
 permissions:
   contents: write
@@ -46,7 +44,6 @@ jobs:
           cat "$GITHUB_STEP_SUMMARY"
 
       - name: Commit if it changed
-        if: github.event_name != 'push'
         run: |
           if [ -z "$(git status --porcelain -- _data/reading-log.json)" ]; then
             echo "Reading log unchanged"
