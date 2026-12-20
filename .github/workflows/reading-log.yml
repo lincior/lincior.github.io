@@ -7,6 +7,8 @@ on:
     - cron: '0 0 * * 1'  # weekly, midnight between Sunday and Monday, Milan time
       timezone: Europe/Rome
   workflow_dispatch:
+  push:  # TEMPORARY trial run from the PR branch; remove before merging
+    branches: [claude/project-thread-z3yoka]
 
 permissions:
   contents: write
@@ -32,7 +34,19 @@ jobs:
           ZOTERO_USER_ID: ${{ vars.ZOTERO_USER_ID }}
           ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
 
+      - name: Summary
+        run: |
+          python - <<'PY2' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          entries = json.load(open("_data/reading-log.json"))
+          print(f"{len(entries)} entries")
+          for e in entries:
+              print(f"- {e['title']} ({len(e['notes'])} note paragraphs, tags: {', '.join(e['tags'])})")
+          PY2
+          cat "$GITHUB_STEP_SUMMARY"
+
       - name: Commit if it changed
+        if: github.event_name != 'push'
         run: |
           if [ -z "$(git status --porcelain -- _data/reading-log.json)" ]; then
             echo "Reading log unchanged"
