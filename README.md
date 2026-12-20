@@ -19,7 +19,7 @@ Open the folder in the dev container (`.devcontainer/`), which runs `bundle exec
 
 ## Reading log
 
-`/reading-log/` lists papers from one Zotero collection (or tag), with your Zotero notes as the takeaway and your manual tags as topics.
+`/reading-log/` lists papers from one Zotero collection (or tag), with your Zotero notes as the takeaway and your Zotero tags as topics.
 The `Sync reading log from Zotero` workflow runs weekly at midnight between Sunday and Monday, Milan time (and on demand from the Actions tab). It calls the [Zotero Web API](https://www.zotero.org/support/dev/web_api/v3/start) through `scripts/zotero-reading-log.py`, writes `_data/reading-log.json` and commits it when it changed. Only the chosen collection or tag is read, so the rest of the library stays private. The home page links the reading log once it has at least one entry.
 
 Setup, once:
@@ -33,4 +33,4 @@ Setup, once:
    - Optional variables: `ZOTERO_NOTE_TAG`, and `ZOTERO_LIBRARY_TYPE=groups` for a group library.
 4. Run the workflow once from the Actions tab.
 
-The workflow is skipped while `ZOTERO_USER_ID` is unset. Automatic tags (the subject tags imported from arXiv or publishers) are left out, and so is the selection tag itself.
+The workflow is skipped while `ZOTERO_USER_ID` is unset. Both your own tags and automatic ones (the subject tags imported from arXiv or publishers) are shown; only the selection tag itself is left out.

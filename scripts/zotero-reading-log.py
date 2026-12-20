@@ -109,9 +109,9 @@ def entry(item, notes, hidden_tags):
     if aid and not url:
         url = f"https://arxiv.org/abs/{aid}"
     year = re.search(r"\d{4}", d.get("date", "") or "")
-    # Manual tags only (type 0): automatic tags imported from arXiv and publishers are noise.
+    # Both manual tags and automatic ones (e.g. arXiv subject categories); only the selection tags are hidden.
     tags = sorted(
-        {t["tag"] for t in d.get("tags", []) if not t.get("type") and t["tag"] not in hidden_tags},
+        {t["tag"] for t in d.get("tags", []) if t["tag"] not in hidden_tags},
         key=str.lower,
     )
     return {
